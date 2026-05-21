@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>مولد كلمات سر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* حاوية رئيسية تأخذ كل الشاشة */
+        .main {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+            background: #000000;
+            border-radius: 60px;
+            padding: 40px 30px 60px;
+            transition: all 0.2s;
+        }
+
+        /* زر الترجمة */
+        .lang-btn {
+            background: #1c1c1e;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 60px;
+            margin-bottom: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            width: fit-content;
+            transition: 0.2s;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(255,255,255,0.02);
+        }
+
+        .lang-btn:active {
+            transform: scale(0.97);
+            background: #2c2c2e;
+        }
+
+        /* نتائج كلمة السر */
+        .pass-card {
+            background: #0f0f0f;
+            border-radius: 70px;
+            padding: 45px 30px;
+            margin-bottom: 55px;
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        .password {
+            font-size: 54px;
+            font-weight: 800;
+            word-break: break-all;
+            color: #00e5ff;
+            background: #050505;
+            padding: 30px 20px;
+            border-radius: 80px;
+            font-family: monospace;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        .copy-btn {
+            background: #1a1a1a;
+            border: 1px solid #00e5ff;
+            color: #00e5ff;
+            font-size: 32px;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 100px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .copy-btn:active {
+            background: #00e5ff;
+            color: black;
+        }
+
+        /* الخيارات على شكل أزرار دائرية */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .option-item {
+            background: #0c0c0c;
+            border-radius: 100px;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid #1f1f1f;
+        }
+
+        .option-label {
+            font-size: 26px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        input[type="checkbox"] {
+            width: 30px;
+            height: 30px;
+            transform: scale(1.1);
+            cursor: pointer;
+            accent-color: #00e5ff;
+        }
+
+        /* شريط الطول */
+        .length-area {
+            background: #0c0c0c;
+            border-radius: 100px;
+            padding: 18px 25px;
+            margin-bottom: 45px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .length-label {
+            font-size: 26px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        input[type="range"] {
+            width: 60%;
+            height: 6px;
+            background: #2c2c2e;
+            appearance: none;
+            border-radius: 20px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            background: #00e5ff;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .length-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00e5ff;
+            background: #1a1a1a;
+            padding: 8px 18px;
+            border-radius: 60px;
+        }
+
+        .generate-btn {
+            background: #00e5ff;
+            border: none;
+            color: black;
+            font-size: 44px;
+            font-weight: 800;
+            padding: 25px;
+            border-radius: 120px;
+            width: 100%;
+            cursor: pointer;
+            margin: 15px 0 45px;
+            transition: 0.07s linear;
+        }
+
+        .generate-btn:active {
+            transform: scale(0.98);
+            background: #00b3cc;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid #1f1f1f;
+        }
+
+        .footer span {
+            font-size: 22px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .whatsapp-icon {
+            width: 42px;
+            height: 42px;
+            filter: brightness(0.7);
+            cursor: pointer;
+            vertical-align: middle;
+            margin-left: 12px;
+            transition: 0.2s;
+        }
+
+        .whatsapp-icon:hover {
+            filter: brightness(1);
+        }
+
+        .toast-copy {
+            position: fixed;
+            bottom: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0055aa;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            padding: 18px 35px;
+            border-radius: 90px;
+            z-index: 9999;
+            text-align: center;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            font-family: monospace;
+        }
+
+        @media (max-width: 600px) {
+            .main { padding: 25px 18px; }
+            .password { font-size: 38px; }
+            .option-label { font-size: 22px; }
+            .generate-btn { font-size: 34px; }
+            .toast-copy { font-size: 24px; white-space: nowrap; padding: 14px 28px; }
+            .length-label { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="main">
+    <!-- زر الترجمة (بجانب أيقونة) -->
+    <button class="lang-btn" id="langToggle">🌐 ترجمة / English</button>
+
+    <div class="pass-card">
+        <div class="password" id="passwordDisplay">M7#kL9@qW2</div>
+        <button class="copy-btn" id="copyBtn">نسخ</button>
+    </div>
+
+    <div class="options-grid">
+        <div class="option-item"><span class="option-label" data-key="upper">حروف كبيرة (A-Z)</span><input type="checkbox" id="uppercase" checked></div>
+        <div class="option-item"><span class="option-label" data-key="lower">حروف صغيرة (a-z)</span><input type="checkbox" id="lowercase" checked></div>
+        <div class="option-item"><span class="option-label" data-key="numbers">أرقام (0-9)</span><input type="checkbox" id="numbers" checked></div>
+        <div class="option-item"><span class="option-label" data-key="symbols">رموز (!@#$%)</span><input type="checkbox" id="symbols" checked></div>
+    </div>
+
+    <div class="length-area">
+        <span class="length-label" data-key="length">طول الكلمة</span>
+        <input type="range" id="lengthSlider" min="6" max="32" value="18">
+        <span class="length-value" id="lengthValue">18</span>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">توليد</button>
+
+    <div class="footer">
+        <span>المطور</span>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="whatsapp-icon" id="whatsappButton">
+    </div>
+</div>
+
+<div id="copyToast" class="toast-copy">تم النسخ</div>
+
+<script>
+    // نص عربي + إنجليزي للترجمة
+    const translations = {
+        ar: {
+            upper: "حروف كبيرة (A-Z)",
+            lower: "حروف صغيرة (a-z)",
+            numbers: "أرقام (0-9)",
+            symbols: "رموز (!@#$%)",
+            length: "طول الكلمة",
+            generate: "توليد",
+            copy: "نسخ",
+            copied: "تم النسخ",
+            dev: "المطور"
+        },
+        en: {
+            upper: "Uppercase (A-Z)",
+            lower: "Lowercase (a-z)",
+            numbers: "Numbers (0-9)",
+            symbols: "Symbols (!@#$%)",
+            length: "Password length",
+            generate: "GENERATE",
+            copy: "COPY",
+            copied: "COPIED",
+            dev: "DEVELOPER"
+        }
+    };
+
+    let currentLang = "ar";
+
+    // تحديث كل النصوص حسب اللغة
+    function updateTexts() {
+        document.querySelectorAll("[data-key]").forEach(el => {
+            const key = el.getAttribute("data-key");
+            if (translations[currentLang][key]) el.innerText = translations[currentLang][key];
+        });
+        document.getElementById("generateBtn").innerText = translations[currentLang].generate;
+        document.getElementById("copyBtn").innerText = translations[currentLang].copy;
+        const toast = document.getElementById("copyToast");
+        toast.innerText = translations[currentLang].copied;
+        const footerSpan = document.querySelector(".footer span");
+        if (footerSpan) footerSpan.innerText = translations[currentLang].dev;
+    }
+
+    // زر الترجمة
+    const langBtn = document.getElementById("langToggle");
+    langBtn.addEventListener("click", () => {
+        if (currentLang === "ar") {
+            currentLang = "en";
+            langBtn.innerHTML = "🌐 عربي / Arabic";
+        } else {
+            currentLang = "ar";
+            langBtn.innerHTML = "🌐 ترجمة / English";
+        }
+        updateTexts();
+    });
+
+    // إعدادات الأحرف
+    const upperSet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const lowerSet = "abcdefghijklmnopqrstuvwxyz";
+    const numberSet = "0123456789";
+    const symbolSet = "!@#$%^&*()_+=-{}[]|:;<>,.?/";
+
+    const passDisplay = document.getElementById("passwordDisplay");
+    const upperCheck = document.getElementById("uppercase");
+    const lowerCheck = document.getElementById("lowercase");
+    const numCheck = document.getElementById("numbers");
+    const symCheck = document.getElementById("symbols");
+    const lengthSlider = document.getElementById("lengthSlider");
+    const lengthSpan = document.getElementById("lengthValue");
+    const genBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const whatsapp = document.getElementById("whatsappButton");
+    const copyToast = document.getElementById("copyToast");
+
+    let timeoutId = null;
+
+    function showToast() {
+        if (timeoutId) clearTimeout(timeoutId);
+        copyToast.style.opacity = "1";
+        timeoutId = setTimeout(() => { copyToast.style.opacity = "0"; }, 1400);
+    }
+
+    lengthSlider.addEventListener("input", () => { lengthSpan.innerText = lengthSlider.value; });
+
+    function generatePassword() {
+        let allowed = "";
+        if (upperCheck.checked) allowed += upperSet;
+        if (lowerCheck.checked) allowed += lowerSet;
+        if (numCheck.checked) allowed += numberSet;
+        if (symCheck.checked) allowed += symbolSet;
+        if (allowed === "") return "⚠️ اختر نوعاً";
+        let pwd = "";
+        for (let i = 0; i < lengthSlider.value; i++) pwd += allowed[Math.floor(Math.random() * allowed.length)];
+        return pwd;
+    }
+
+    function update() { passDisplay.innerText = generatePassword(); }
+    genBtn.addEventListener("click", update);
+    copyBtn.addEventListener("click", () => { navigator.clipboard.writeText(passDisplay.innerText); showToast(); });
+    whatsapp.addEventListener("click", () => { window.open("https://wa.me/201204799572?text=Hello%20I%20have%20an%20idea", "_blank"); });
+    update();
+    updateTexts();
+</script>
+</body>
+</html>
